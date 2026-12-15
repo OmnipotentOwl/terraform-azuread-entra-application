@@ -13,6 +13,10 @@ merges with the PR title as the commit message, or ensure merged commits follow
 the convention. After CI and tests pass on `main`, semantic-release updates
 `CHANGELOG.md` and creates a version tag and GitHub release for eligible changes.
 
+The PR title check uses the workflow from the pull request, so contributors can
+change the check in their PR. Review the title and any workflow changes when
+merging.
+
 To enable releases, add a dedicated SSH deploy key with write access in the
 repository's **Settings > Deploy keys**, and save its private key as the Actions
 secret `RELEASE_DEPLOY_KEY`. The key must be usable non-interactively. The
