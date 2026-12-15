@@ -194,11 +194,6 @@ resource "azuread_application_permission_scope" "app_role_and_scopes_permissions
   value                      = each.value.value
 }
 
-resource "azuread_application_owner" "this" {
-  application_id  = azuread_application_registration.this.id
-  owner_object_id = data.azuread_client_config.current.object_id
-}
-
 resource "azuread_application_owner" "object_id" {
   for_each = {
     for key, owner in var.application_owners : key => owner
@@ -282,7 +277,6 @@ resource "azuread_service_principal" "this" {
   client_id                    = azuread_application_registration.this.client_id
   app_role_assignment_required = false
   owners = toset(concat(
-    [data.azuread_client_config.current.object_id],
     [for key, owner in var.service_principal_owners : owner.object_id if owner.object_id != null],
     [for key, owner in var.service_principal_owners : data.azuread_group.service_principal_owners[key].id if owner.group_display_name != null],
     [for key, owner in var.service_principal_owners : data.azuread_user.service_principal_owners[key].id if owner.user_principal_name != null]
