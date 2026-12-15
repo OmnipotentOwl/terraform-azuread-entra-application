@@ -1,5 +1,38 @@
 # Agent instructions
 
+## Repository layout
+
+This is a Terraform module for Microsoft Entra application registrations.
+Root `.tf` files define the public module. The local module in
+`modules/azuread-app-federated-identity` manages federated identity credentials.
+Mocked plan tests live in each module's `tests` directory.
+
+## Making changes
+
+- Follow the existing Terraform style and preserve public input and output
+  compatibility unless a breaking change is explicitly requested.
+- Keep changes focused and add mocked plan tests for changed behavior.
+- Tests must not require Azure credentials or create live resources. Do not run
+  `terraform apply` as a validation step.
+- Update consumer documentation in `README.md` when module usage changes.
+  Contributor, CI/CD, and release guidance belongs in `CONTRIBUTING.md`.
+- Pin external GitHub Actions to full commit hashes with release version
+  comments. Dependabot maintains these pins.
+- Keep validation, tests, and releases in separate workflows. Release must
+  depend on successful validation and tests.
+
+## Validation
+
+Run `terraform fmt -check -recursive -diff` from the repository root.
+For both the root module and `modules/azuread-app-federated-identity`, run
+`terraform init -backend=false -input=false` followed by `terraform validate`.
+Run `terraform test` in both module directories with Terraform 1.7 or newer,
+which supports mocked providers. CI also validates Terraform 1.3.8 compatibility.
+
+Initialization may generate `.terraform.lock.hcl` files. Do not include
+incidental generated files in a change.
+When editing workflows, run `actionlint` if available.
+
 ## Conventional commits
 
 This repository uses semantic-release with the `conventionalcommits` preset.
